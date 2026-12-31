@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#FF101821</color>
+    <color name="panel">#FF1A2938</color>
+    <color name="panel2">#FF294554</color>
+    <color name="line">#FF344B5C</color>
+    <color name="connection">#FF193141</color>
+    <color name="cyan">#FF8BE7F4</color>
+    <color name="cyan_ink">#FF09222B</color>
+    <color name="mint">#FF92EEC5</color>
+    <color name="amber">#FFFFD593</color>
+    <color name="text">#FFF4F8FC</color>
+    <color name="dim">#FFBBCBD9</color>
+    <color name="faint">#FF8D9FAF</color>
+    <color name="ripple">#338BE7F4</color>
+</resources>

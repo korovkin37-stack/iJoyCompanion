@@ -1,0 +1,309 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/bg">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingTop="10dp"
+        android:paddingBottom="10dp">
+        <ImageView
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:src="@drawable/ic_launcher"
+            android:importantForAccessibility="no" />
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="8dp"
+            android:text="iJoy Companion"
+            android:textColor="@color/text"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+        <TextView
+            android:id="@+id/hdr_connection"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+    <View style="@style/CompanionDivider" />
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <ScrollView android:id="@+id/page_status" style="@style/CompanionPage">
+            <LinearLayout style="@style/CompanionContent">
+                <TextView style="@style/CompanionTitle" android:text="Главная" />
+
+                <LinearLayout style="@style/CompanionCard"
+                    android:background="@drawable/card_connection"
+                    android:padding="14dp">
+                    <LinearLayout android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical">
+                        <LinearLayout android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+                            <TextView android:id="@+id/status"
+                                style="@style/CompanionSection"
+                                android:layout_marginTop="0dp"
+                                android:layout_marginBottom="3dp"
+                                android:textSize="22sp" />
+                            <TextView android:id="@+id/device_summary" style="@style/CompanionHint" />
+                        </LinearLayout>
+                        <ImageView android:layout_width="32dp"
+                            android:layout_height="32dp"
+                            android:layout_marginStart="8dp"
+                            android:src="@drawable/ic_bluetooth"
+                            android:tint="@color/cyan"
+                            android:importantForAccessibility="no" />
+                    </LinearLayout>
+                    <Button android:id="@+id/b_connect"
+                        style="@style/CompanionPrimaryButton"
+                        android:layout_marginTop="12dp"
+                        android:text="Подключиться" />
+                    <Button android:id="@+id/b_pick"
+                        style="@style/CompanionQuietButton"
+                        android:layout_marginTop="6dp"
+                        android:gravity="center_vertical|start"
+                        android:paddingStart="0dp"
+                        android:text="Выбрать устройство" />
+                </LinearLayout>
+
+                <TextView style="@style/CompanionSection" android:text="Уведомления" />
+                <LinearLayout style="@style/CompanionCard">
+                    <Button android:id="@+id/b_notif" style="@style/CompanionLinkRow" />
+                    <View style="@style/CompanionDivider" />
+                    <Button android:id="@+id/b_apps" style="@style/CompanionLinkRow" />
+                </LinearLayout>
+
+                <TextView style="@style/CompanionSection" android:text="Музыка" />
+                <LinearLayout style="@style/CompanionCard">
+                    <Button android:id="@+id/b_music" style="@style/CompanionLinkRow" />
+                    <View style="@style/CompanionDivider" />
+                    <Button android:id="@+id/b_play"
+                        style="@style/CompanionQuietButton"
+                        android:gravity="center_vertical|start"
+                        android:drawableStart="@drawable/ic_play"
+                        android:drawablePadding="6dp"
+                        android:text="Запустить музыку" />
+                </LinearLayout>
+            </LinearLayout>
+        </ScrollView>
+
+        <ScrollView android:id="@+id/page_climate" style="@style/CompanionPage" android:visibility="gone">
+            <LinearLayout style="@style/CompanionContent">
+                <TextView style="@style/CompanionTitle" android:text="Климат" />
+                <TextView android:id="@+id/clim_hint"
+                    style="@style/CompanionHint"
+                    android:layout_marginBottom="10dp"
+                    android:visibility="gone" />
+
+                <LinearLayout style="@style/CompanionPair">
+                    <LinearLayout style="@style/CompanionMetricCard" android:layout_marginEnd="4dp">
+                        <TextView style="@style/CompanionMetricLabel" android:text="Температура"
+                            android:drawableStart="@drawable/ic_temperature" />
+                        <TextView android:id="@+id/clim_temp" style="@style/CompanionMetricValue" />
+                        <LinearLayout style="@style/CompanionPair" android:layout_marginTop="6dp">
+                            <Button android:id="@+id/b_temp_minus" style="@style/CompanionStepper"
+                                android:layout_marginEnd="3dp" android:text="−"
+                                android:contentDescription="Уменьшить температуру" />
+                            <Button android:id="@+id/b_temp_plus" style="@style/CompanionStepper"
+                                android:text="+" android:contentDescription="Увеличить температуру" />
+                        </LinearLayout>
+                    </LinearLayout>
+                    <LinearLayout style="@style/CompanionMetricCard" android:layout_marginStart="4dp">
+                        <TextView style="@style/CompanionMetricLabel" android:text="Вентилятор"
+                            android:drawableStart="@drawable/ic_fan" />
+                        <TextView android:id="@+id/clim_fan" style="@style/CompanionMetricValue" />
+                        <LinearLayout style="@style/CompanionPair" android:layout_marginTop="6dp">
+                            <Button android:id="@+id/b_fan_minus" style="@style/CompanionStepper"
+                                android:layout_marginEnd="3dp" android:text="−"
+                                android:contentDescription="Уменьшить скорость вентилятора" />
+                            <Button android:id="@+id/b_fan_plus" style="@style/CompanionStepper"
+                                android:text="+" android:contentDescription="Увеличить скорость вентилятора" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+
+                <TextView style="@style/CompanionSection" android:text="Режимы" />
+                <LinearLayout style="@style/CompanionCard">
+                    <Switch android:id="@+id/b_clim_ac" style="@style/CompanionClimateSwitch"
+                        android:text="Кондиционер" android:drawableStart="@drawable/ic_tab_climate" />
+                    <View style="@style/CompanionDivider" />
+                    <Switch android:id="@+id/b_clim_auto" style="@style/CompanionClimateSwitch"
+                        android:text="Авто" android:drawableStart="@drawable/ic_climate_auto" />
+                    <View style="@style/CompanionDivider" />
+                    <Switch android:id="@+id/b_clim_recirc" style="@style/CompanionClimateSwitch"
+                        android:text="Рециркуляция" android:drawableStart="@drawable/ic_recirc" />
+                    <View style="@style/CompanionDivider" />
+                    <Switch android:id="@+id/b_clim_front" style="@style/CompanionClimateSwitch"
+                        android:text="Лобовое стекло" android:drawableStart="@drawable/ic_windshield" />
+                    <View style="@style/CompanionDivider" />
+                    <Switch android:id="@+id/b_clim_heat" style="@style/CompanionClimateSwitch"
+                        android:text="Обогрев" android:drawableStart="@drawable/ic_heat" />
+                    <View style="@style/CompanionDivider" />
+                    <Button android:id="@+id/b_clim_dir" style="@style/CompanionLinkRow"
+                        android:text="Направление"
+                        android:drawableStart="@drawable/ic_airflow"
+                        android:drawableTint="@color/action_text"
+                        android:drawablePadding="10dp" />
+                    <View style="@style/CompanionDivider" />
+                    <Switch android:id="@+id/b_clim_power" style="@style/CompanionClimateSwitch"
+                        android:text="Питание климата" android:drawableStart="@drawable/ic_power" />
+                </LinearLayout>
+                <TextView android:id="@+id/clim_states"
+                    style="@style/CompanionHint"
+                    android:layout_marginTop="8dp"
+                    android:visibility="gone" />
+            </LinearLayout>
+        </ScrollView>
+
+        <ScrollView android:id="@+id/page_journal" style="@style/CompanionPage" android:visibility="gone">
+            <LinearLayout style="@style/CompanionContent">
+                <Button android:id="@+id/b_journal_back"
+                    style="@style/CompanionQuietButton"
+                    android:layout_width="wrap_content"
+                    android:paddingStart="0dp"
+                    android:drawableStart="@drawable/ic_back"
+                    android:drawablePadding="4dp"
+                    android:text="К поездкам"
+                    android:visibility="gone" />
+                <LinearLayout style="@style/CompanionPair" android:gravity="center_vertical">
+                    <TextView android:id="@+id/journal_title"
+                        style="@style/CompanionTitle"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_marginBottom="0dp"
+                        android:text="Поездки" />
+                    <Button android:id="@+id/b_journal_refresh"
+                        style="@style/CompanionQuietButton"
+                        android:layout_width="wrap_content"
+                        android:text="Обновить" />
+                </LinearLayout>
+                <TextView android:id="@+id/journal_hint"
+                    style="@style/CompanionHint"
+                    android:layout_marginTop="4dp" />
+                <LinearLayout android:id="@+id/journal_list"
+                    style="@style/CompanionColumn"
+                    android:layout_marginTop="10dp" />
+                <LinearLayout android:id="@+id/journal_detail"
+                    style="@style/CompanionColumn"
+                    android:layout_marginTop="10dp"
+                    android:visibility="gone" />
+            </LinearLayout>
+        </ScrollView>
+
+        <ScrollView android:id="@+id/page_settings" style="@style/CompanionPage" android:visibility="gone">
+            <LinearLayout style="@style/CompanionContent">
+                <TextView style="@style/CompanionTitle" android:text="Настройки" />
+                <TextView style="@style/CompanionSection"
+                    android:layout_marginTop="0dp"
+                    android:text="Головное устройство" />
+                <TextView android:id="@+id/cfg_hint"
+                    style="@style/CompanionHint"
+                    android:layout_marginBottom="8dp" />
+                <LinearLayout style="@style/CompanionCard">
+                    <Button android:id="@+id/b_wheel_section" style="@style/CompanionRow" android:text="Кнопки руля" />
+                    <LinearLayout android:id="@+id/wheel_content" style="@style/CompanionDisclosure">
+                        <Switch android:id="@+id/b_cfg_wheel" style="@style/CompanionSwitch"
+                            android:text="MODE переключает источники" />
+                        <Switch android:id="@+id/b_cfg_disp" style="@style/CompanionSwitch"
+                            android:text="Запуск по кнопке DISP" />
+                        <Switch android:id="@+id/b_cfg_intercept" style="@style/CompanionSwitch"
+                            android:text="Перехват клавиш" />
+                    </LinearLayout>
+                    <View style="@style/CompanionDivider" />
+                    <Button android:id="@+id/b_comfort_section" style="@style/CompanionRow" android:text="Климат и режимы движения" />
+                    <LinearLayout android:id="@+id/comfort_content" style="@style/CompanionDisclosure">
+                        <Switch android:id="@+id/b_cfg_clim" style="@style/CompanionSwitch"
+                            android:text="Управление климатом" />
+                        <Switch android:id="@+id/b_cfg_guard" style="@style/CompanionSwitch"
+                            android:text="Защита режимов движения" />
+                    </LinearLayout>
+                    <View style="@style/CompanionDivider" />
+                    <Button android:id="@+id/b_cfg_popup" style="@style/CompanionLinkRow" />
+                </LinearLayout>
+                <TextView style="@style/CompanionSection" android:text="Обслуживание" />
+                <LinearLayout style="@style/CompanionCard">
+                    <Button android:id="@+id/b_dash_section"
+                        style="@style/CompanionRow"
+                        android:text="Обновление дашборда" />
+                    <LinearLayout android:id="@+id/dash_content" style="@style/CompanionDisclosure">
+                        <TextView android:id="@+id/dash_link" style="@style/CompanionHint" />
+                        <Button android:id="@+id/b_dash_check" style="@style/CompanionButton"
+                            android:layout_marginTop="6dp" android:text="Проверить связь с ГУ" />
+                        <TextView android:id="@+id/dash_file" style="@style/CompanionHint"
+                            android:layout_marginTop="9dp" />
+                        <Button android:id="@+id/b_dash_pick" style="@style/CompanionButton"
+                            android:layout_marginTop="6dp" android:text="Выбрать файл" />
+                        <Button android:id="@+id/b_dash_send" style="@style/CompanionPrimaryButton"
+                            android:layout_marginTop="6dp" android:text="Передать на ГУ" />
+                         <ProgressBar android:id="@+id/dash_progress" style="?android:attr/progressBarStyleHorizontal"
+                             android:layout_width="match_parent" android:layout_height="8dp"
+                             android:layout_marginTop="8dp" android:max="100" android:visibility="gone"
+                             android:progressTint="@color/cyan" android:contentDescription="Передача обновления" />
+                         <TextView android:id="@+id/dash_status" style="@style/CompanionHint"
+                            android:layout_marginTop="6dp" android:accessibilityLiveRegion="polite" />
+                    </LinearLayout>
+                    <View style="@style/CompanionDivider" />
+                    <Button android:id="@+id/b_theme"
+                        style="@style/CompanionLinkRow"
+                        android:text="Загрузить тему на ГУ" />
+                    <View style="@style/CompanionDivider" />
+                    <Button android:id="@+id/b_diagnostics_section"
+                        style="@style/CompanionRow"
+                        android:text="Диагностика" />
+                    <LinearLayout android:id="@+id/diagnostics_content" style="@style/CompanionDisclosure">
+                        <TextView android:id="@+id/dbg_status" style="@style/CompanionHint"
+                            android:paddingBottom="6dp" />
+                        <Button android:id="@+id/b_log" style="@style/CompanionButton" android:text="Открыть журнал работы" />
+                        <Button android:id="@+id/b_test" style="@style/CompanionButton"
+                            android:layout_marginTop="6dp" android:text="Отправить тестовое уведомление" />
+                        <Button android:id="@+id/b_cfg_get" style="@style/CompanionButton"
+                            android:layout_marginTop="6dp" android:text="Запросить настройки ГУ" />
+                    </LinearLayout>
+                </LinearLayout>
+                <TextView android:id="@+id/companion_version" style="@style/CompanionHint"
+                    android:layout_marginTop="14dp" />
+            </LinearLayout>
+        </ScrollView>
+    </FrameLayout>
+
+    <View style="@style/CompanionDivider" />
+    <LinearLayout style="@style/CompanionPair"
+        android:background="@color/panel"
+        android:baselineAligned="false"
+        android:gravity="center_vertical"
+        android:paddingTop="3dp"
+        android:paddingBottom="4dp">
+        <LinearLayout android:id="@+id/tab_0" style="@style/CompanionTab">
+            <ImageView android:id="@+id/tab_icon_0" style="@style/CompanionTabIcon" android:src="@drawable/ic_tab_status" />
+            <TextView android:id="@+id/tab_lab_0" style="@style/CompanionTabLabel" android:text="Главная" />
+        </LinearLayout>
+        <LinearLayout android:id="@+id/tab_1" style="@style/CompanionTab">
+            <ImageView android:id="@+id/tab_icon_1" style="@style/CompanionTabIcon" android:src="@drawable/ic_tab_climate" />
+            <TextView android:id="@+id/tab_lab_1" style="@style/CompanionTabLabel" android:text="Климат" />
+        </LinearLayout>
+        <LinearLayout android:id="@+id/tab_2" style="@style/CompanionTab">
+            <ImageView android:id="@+id/tab_icon_2" style="@style/CompanionTabIcon" android:src="@drawable/ic_tab_journal" />
+            <TextView android:id="@+id/tab_lab_2" style="@style/CompanionTabLabel" android:text="Журнал" />
+        </LinearLayout>
+        <LinearLayout android:id="@+id/tab_3" style="@style/CompanionTab">
+            <ImageView android:id="@+id/tab_icon_3" style="@style/CompanionTabIcon" android:src="@drawable/ic_tab_settings" />
+            <TextView android:id="@+id/tab_lab_3" style="@style/CompanionTabLabel" android:text="Настройки" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>
